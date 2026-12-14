@@ -41,8 +41,8 @@ def convert_stockfish_move(sf_move, game_state):
     start_col = chess.square_file(start_square)
     end_row = 7 - chess.square_rank(end_square)
     end_col = chess.square_file(end_square)
-
-    return Move((start_row, start_col), (end_row, end_col), game_state.board)
+    is_promotion = sf_move.promotion is not None
+    return Move((start_row, start_col), (end_row, end_col), game_state.board, pawn_promotion=is_promotion)
 
 def find_best_move(game_state, valid_moves):
     engine.configure({"Skill Level": stockfish_difficulty})
